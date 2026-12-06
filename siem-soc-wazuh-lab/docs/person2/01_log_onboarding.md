@@ -48,9 +48,7 @@ sudo systemctl is-active wazuh-agent
 active
 ```
 
-
-![Linux agent service status](../../screenshots/LinuxServer-statues.png)
-
+ 
 ## File Integrity Monitoring on Haker
 
 **Status: Done on one Folder in win machine.** 
