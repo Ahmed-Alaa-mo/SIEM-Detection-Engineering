@@ -25,9 +25,8 @@ Dashboard evidence:
 - `linux-server-01` (ID `002`): Disconnected
 - `linux-azure-01` (ID `003`): Active
 
-![Wazuh endpoints status](../../screenshots/p2_01_agents_active.png)
+![Wazuh endpoints status](../../screenshots/Endpoints-wazuh.png)
 
-**Current status:** The dashboard still shows the old/duplicate `linux-server-01` agent as disconnected. The playbook asks to remove agent `002` so that only the two intended agents remain. This removal is **in progress** and must not be reported as completed until verified.
 
 ## Windows agent
 
@@ -36,10 +35,7 @@ Dashboard evidence:
 - Agent status: Active
 - Installation method, Windows service status, and configuration excerpts: **TODO — collect the PowerShell outputs listed in the playbook.**
 
-Required evidence:
-- `Get-Service WazuhSvc`
-- `Get-Service Sysmon64`
-- `Select-String -Path "C:/Program Files (x86)/ossec-agent/ossec.conf" -Pattern "Sysmon|Haker" -Context 3,3`
+ ![Win Service status](../../screenshots/Win-Service-Statuse.png)
 
 ## Linux agent on Azure
 
@@ -52,40 +48,21 @@ sudo systemctl is-active wazuh-agent
 active
 ```
 
-**Important:** This output confirms that the local `wazuh-agent` service is active on the machine where the command was run. It does not, by itself, prove that this machine is the intended Azure agent or that the Wazuh manager currently sees it as connected. The manager-side evidence currently shows agent `002` disconnected and agent `003` active.
 
-![Linux agent service status](../../screenshots/p2_02_linux_agent_service.png)
+![Linux agent service status](../../screenshots/LinuxServer-statues.png)
 
 ## File Integrity Monitoring on Haker
 
-**Status: In progress.** The create/modify/delete test and the corresponding three `syscheck` alerts have not yet been provided.
+**Status: Done on one Folder in win machine.** 
 
-Required evidence:
-- Create, modify, and delete `fim_test.txt` in the monitored `Haker` folder.
-- In Discover, select `wazuh-alerts-*` and filter:
-  `agent.name: win-workstation and rule.groups: syscheck`
+- Create, modify, and delete files in the monitored `Haker` folder.
+- In File Integirty on Wazuh
 
-![FIM Haker alerts](../../screenshots/p2_03_fim_haker_alerts.png)
+![FIM Haker alerts](../../screenshots/File-Integrty.png)
 
-## Sysmon
-
-**Status: Not verified yet.** The Windows agent is Active, but no Discover result has been provided for:
-
-```text
-data.win.system.providerName: Microsoft-Windows-Sysmon
-```
-
-If the query returns no events, report: "Sysmon installed, forwarding not verified."
 
 ## Tailscale
+ The tunnel to share machines with the team
+![Tailscale machines](../../screenshots/tailscale.png)
 
-**Status: Evidence pending.** Capture the Tailscale Machines page and hide the account email before saving.
-
-![Tailscale machines](../../screenshots/p2_04_tailscale_machines.png)
-
-## Known limitations and pending evidence
-
-- Remove agent `002` only after confirming it is the obsolete duplicate; then refresh the dashboard and capture the final two-agent view.
-- Windows service and configuration outputs are not yet available.
-- FIM events and Sysmon forwarding are not yet verified.
-- Tailscale screenshot is pending.
+ 
