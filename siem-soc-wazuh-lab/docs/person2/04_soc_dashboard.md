@@ -1,39 +1,30 @@
 # SOC dashboard
 
-**Status: In progress — dashboard panels have not yet been evidenced.**
-
 Index pattern: `wazuh-alerts-*`
 
-| Panel | Type | Field | Screenshot |
+| Panel | Type | Field | Description |
 |---|---|---|---|
-| Alert volume | Line | `@timestamp` (Date Histogram) | `p2_10_alert_volume.png` |
-| Top attackers | Horizontal bar | `data.srcip` | `p2_11_top_attackers.png` |
-| Top targets | Horizontal bar | `agent.name` | `p2_12_top_targets.png` |
-| Severity | Pie | `rule.level` | `p2_13_severity.png` |
+| Alert volume | Line | `@timestamp` (Date Histogram) | `Number of alerts over time (30-minute intervals). Used to detect spikes and abnormal activity, and to plan analyst workload.` |
+| Top attackers | Horizontal bar | `data.srcip` | `Alert count per Wazuh rule level (0-15). Helps analysts prioritize: investigate level 10+ first and treat low levels as background noise.` |
+| Top targets | Horizontal bar | `agent.name` | `Top 10 source IPs (data.srcip) ranked by alert count. Identifies the most active attackers for blocking and for threat intelligence enrichment. Internal IPs (router, Tailscale) are not real attackers` |
+| Severity | Pie | `rule.level` | `Top 10 monitored agents (agent.name) ranked by alert count. Shows which assets are attacked most so protection can be prioritized.` |
 
-Create and save the four visualizations, then add them to a dashboard named **SOC Operations Dashboard**. Set the time range to cover the lab tests.
+ 
 
-For Top attackers, the playbook suggests testing from the host PC (not from inside the VM) with a failed logon against the Windows VM:
-
-```text
-net use \\192.168.31.129\IPC$ /user:fakeuser wrongpass
-```
-
-If the source still appears as `127.0.0.1`, document that as a limitation rather than claiming an external source IP.
 
 ## What it shows
 
 TODO — write 2–3 sentences after the four panels and the full dashboard have been created and checked.
 
-![Alert volume](../../screenshots/p2_10_alert_volume.png)
+![Alert volume](../../screenshots/Alert-Volume.png)
 
-![Top attackers](../../screenshots/p2_11_top_attackers.png)
+![Top attackers](../../screenshots/Top-Attackers.png)
 
-![Top targets](../../screenshots/p2_12_top_targets.png)
+![Top targets](../../screenshots/Top-Targets.png)
 
-![Severity](../../screenshots/p2_13_severity.png)
+![Severity](../../screenshots/Severity.png)
 
-![SOC Operations Dashboard](../../screenshots/p2_14_soc_dashboard.png)
+![SOC Operations Dashboard](../../screenshots/dashbord.png)
 
 ## Not in the dashboard
 
