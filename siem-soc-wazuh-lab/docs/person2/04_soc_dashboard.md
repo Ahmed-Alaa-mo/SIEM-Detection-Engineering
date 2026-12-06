@@ -14,7 +14,7 @@ Index pattern: `wazuh-alerts-*`
 
 ## What it shows
 
-TODO — write 2–3 sentences after the four panels and the full dashboard have been created and checked.
+ 
 
 ![Alert volume](../../screenshots/Alert-Volume.png)
 
