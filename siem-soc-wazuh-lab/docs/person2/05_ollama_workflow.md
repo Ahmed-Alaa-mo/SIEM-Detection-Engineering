@@ -14,6 +14,7 @@ The model is self-hosted. The intended workflow keeps alert data on the lab infr
 
 The script in `scripts/ollama_analyze_alert.py` implements these three prompt modes.
 
+![Ollama Response](../../screenshots/ollama)
 
 ## Limits
 
