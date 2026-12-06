@@ -1,0 +1,21 @@
+# Secrets and credentials: never commit these
+*.pem
+*.key
+client.keys
+wazuh-passwords.txt
+wazuh-install-files.tar
+.env
+secrets*
+# Raw logs and alerts (contain real IPs)
+alerts.json
+archives.json
+*.log
+# VM files
+*.vmdk
+*.vmx
+*.vmem
+*.iso
+# Editor and OS junk
+.DS_Store
+Thumbs.db
+~$*
