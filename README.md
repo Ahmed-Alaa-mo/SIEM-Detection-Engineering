@@ -28,19 +28,19 @@ flowchart LR
 
 | Area | Owner | Status |
 |---|---|---|
-| Architecture, data source inventory, retention plan | Person 1 | Done (design for a 500-employee company) |
-| Phishing SOAR playbook | Person 1 | Done (design, not executed in the lab) |
-| Log forwarding: Windows and Linux agents | Person 2 | Done |
-| Log normalization and field mapping | Person 2 | Done |
-| SOC KPI definitions | Person 2 | Done; dashboard panels still to build |
-| Ollama workflow (summary, investigation prompts, draft report) | Person 2 | Tested on a sample alert; real alerts pending |
-| Brute force rules 100100, 100101 | Person 3 | Live alerts and Ruleset Test |
-| Suspicious login (RDP) rule 100110 | Person 3 | Ruleset Test only |
-| Explicit credentials rule 100120 | Person 3 | Live (noisy) and Ruleset Test |
-| Persistence rules 100201 to 100203, exfiltration rule 100204 | Person 4 | Ruleset Test (simulated events); live tests pending |
-| Triage reports | Person 3, Person 4 | See `docs/person3`, `docs/person4` |
-| MITRE ATT&CK mapping and coverage map | Person 5 | Done (7 techniques) |
-| Threat intelligence enrichment | Person 5 | Done (one external IP researched) |
+| Architecture, data source inventory, retention plan | Jana Tamer | Done (design for a 500-employee company) |
+| Phishing SOAR playbook | Jana Tamer | Done (design, not executed in the lab) |
+| Log forwarding: Windows and Linux agents | Ahmed Alaa | Done |
+| Log normalization and field mapping | Ahmed Alaa | Done |
+| SOC KPI definitions | Ahmed Alaa | Done; dashboard panels still to build |
+| Ollama workflow (summary, investigation prompts, draft report) | Ahmed Alaa | Tested on a sample alert; real alerts pending |
+| Brute force rules 100100, 100101 | Jana Rageb | Live alerts and Ruleset Test |
+| Suspicious login (RDP) rule 100110 | Jane Rageb | Ruleset Test only |
+| Explicit credentials rule 100120 | Jana Rageb | Live (noisy) and Ruleset Test |
+| Persistence rules 100201 to 100203, exfiltration rule 100204 | Hazeem Said | Ruleset Test (simulated events); live tests pending |
+| Triage reports | Jana Rageb, Hazeem Said | See `docs/person3`, `docs/person4` |
+| MITRE ATT&CK mapping and coverage map | Jana Hady | Done (7 techniques) |
+| Threat intelligence enrichment | Jana Hady | Done (one external IP researched) |
 
 ## Custom detection rules
 
@@ -59,11 +59,11 @@ The rules file exported from the server goes in [`rules/`](rules/).
 ## Repository layout
 
 ```
-docs/person1/   architecture, data source inventory, retention plan, SOAR playbook
-docs/person2/   normalization, field mapping, KPI definitions, Ollama workflow
-docs/person3/   rules, pseudocode, tests, triage report
-docs/person4/   rules, tests, tuning plan, triage reports
-docs/person5/   MITRE mapping, coverage map, threat intelligence report
+docs/Jana Tamer/   architecture, data source inventory, retention plan, SOAR playbook
+docs/Ahmed Alaa/   normalization, field mapping, KPI definitions, Ollama workflow
+docs/Jana Rageb/   rules, pseudocode, tests, triage report
+docs/Hazeem Said/   rules, tests, tuning plan, triage reports
+docs/Jana Hady/   MITRE mapping, coverage map, threat intelligence report
 rules/          local_rules.xml exported from the Wazuh server
 scripts/        helper scripts (for example the Ollama alert analysis script)
 screenshots/    evidence images (no credentials, emails or public IPs)
