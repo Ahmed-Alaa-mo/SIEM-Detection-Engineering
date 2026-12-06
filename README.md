@@ -35,7 +35,7 @@ flowchart LR
 | Log forwarding: Windows and Linux agents | Ahmed Alaa | Done |
 | Log normalization and field mapping | Ahmed Alaa | Done |
 | SOC KPI definitions | Ahmed Alaa | Done; dashboard panels still to build |
-| Ollama workflow (summary, investigation prompts, draft report) | Ahmed Alaa | Tested on a sample alert; real alerts pending |
+| Ollama workflow (summary, investigation prompts, draft report) | Ahmed Alaa & Mahmoud Emam| Tested on a sample alert; real alerts pending |
 | Brute force rules 100100, 100101 | Jana Rageb | Live alerts and Ruleset Test |
 | Suspicious login (RDP) rule 100110 | Jane Rageb | Ruleset Test only |
 | Explicit credentials rule 100120 | Jana Rageb | Live (noisy) and Ruleset Test |
@@ -84,7 +84,7 @@ presentation/   project slides
 
 | Member | Role |
 |---|---|
-| `Jana Tamer` | Person 1: architecture, inventory, retention, SOAR playbook |
+| `Jana Tamer` | Person 1: architecture, inventory, retention, EDR playbook |
 | `Ahmed Alaa` | Person 2: log onboarding, normalization, KPIs, Ollama workflow |
 | `Jana Ragahb` | Person 3: detection rules (part 1) and triage |
 | `Hazeem said` | Person 4: detection rules (part 2) and triage |
