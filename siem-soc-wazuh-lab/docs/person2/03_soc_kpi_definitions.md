@@ -17,5 +17,4 @@ Wazuh does not compute MTTD, MTTR, or closure rate directly. They come from `SOC
 
 ![SOC KPI sheet](../../screenshots/Investegation-sheet-01.png)
 ![SOC KPI sheet](../../screenshots/Investegation-sheet-02.png)
-![SOC KPI sheet](../../screenshots/Investegation-sheet-03.png)
-
+ 
