@@ -24,6 +24,8 @@ flowchart LR
   TEAM -->|HTTPS :443| WZ
 ```
 
+🎥 **[Watch Project Demo Video on Google Drive](https://drive.google.com/file/d/1llb2QWFWhH8WWS0a0qEok-_szbYb648B/view?usp=drive_link)**
+
 ## Project status
 
 | Area | Owner | Status |
@@ -87,3 +89,5 @@ presentation/   project slides
 | `Jana Ragahb` | Person 3: detection rules (part 1) and triage |
 | `Hazeem said` | Person 4: detection rules (part 2) and triage |
 | `Jana Hady` | Person 5: MITRE ATT&CK and threat intelligence |
+
+
