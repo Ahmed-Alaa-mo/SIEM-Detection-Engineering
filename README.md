@@ -82,8 +82,8 @@ presentation/   project slides
 
 | Member | Role |
 |---|---|
-| `<name>` | Person 1: architecture, inventory, retention, SOAR playbook |
-| `<name>` | Person 2: log onboarding, normalization, KPIs, Ollama workflow |
-| `<name>` | Person 3: detection rules (part 1) and triage |
-| `<name>` | Person 4: detection rules (part 2) and triage |
-| `<name>` | Person 5: MITRE ATT&CK and threat intelligence |
+| `Jana Tamer` | Person 1: architecture, inventory, retention, SOAR playbook |
+| `Ahmed Alaa` | Person 2: log onboarding, normalization, KPIs, Ollama workflow |
+| `Jana Ragahb` | Person 3: detection rules (part 1) and triage |
+| `Hazeem` | Person 4: detection rules (part 2) and triage |
+| `Jana Hady` | Person 5: MITRE ATT&CK and threat intelligence |
