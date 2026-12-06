@@ -12,11 +12,4 @@ Status values must reflect the actual lab. The playbook identifies Windows with 
 | Identity provider / directory | Identity | TODO: specify connector | Authentication and account events | High | Design only |
 | Applications | Application | TODO: specify agent/API/syslog | Application authentication and audit events | Medium | TODO: confirm design scope |
 
-## Notes and verification
-- TODO: Confirm the exact Windows host name and whether Sysmon events reach Wazuh.
-- TODO: Confirm the exact Linux/Azure VM source and collected log paths.
-- TODO: Add any additional sources actually present in the project.
-- Do not mark a source as deployed unless you can show evidence.
-
-## Evidence
-TODO: Link screenshots or command output proving deployed sources and agent status.
+ 
