@@ -13,8 +13,6 @@
 
 Wazuh does not compute MTTD, MTTR, or closure rate directly. They come from `SOC_Triage_Log.xlsx`, filled in by Persons 3 and 4 (and by Person 2 for lab tests).
 
-There is an example of our Investegation :
-
 ![SOC KPI sheet](../../screenshots/Investegation-sheet-01.png)
 ![SOC KPI sheet](../../screenshots/Investegation-sheet-02.png)
 ![SOC KPI sheet](../../screenshots/Investegation-sheet-03.png)
