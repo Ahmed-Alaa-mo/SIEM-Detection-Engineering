@@ -1,0 +1,86 @@
+<!-- Local rules -->
+<group name="local,windows,authentication,">
+
+  <!-- Rule 100100: Windows Failed Logon (Event 4625) -->
+  <rule id="100100" level="5">
+    <if_sid>60122</if_sid>
+    <field name="win.system.eventID">^4625$</field>
+    <description>Windows failed logon attempt.</description>
+    <group>authentication_failed,</group>
+  </rule>
+
+  <!-- Rule 100101: Brute Force (5 failures / 60s, same user) -->
+  <rule id="100101" level="10" frequency="5" timeframe="60">
+    <if_matched_sid>100100</if_matched_sid>
+    <same_field>win.eventdata.targetUserName</same_field>
+    <description>Possible Brute Force: 5 failed logins for the same user within 60 seconds.</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>authentication_failures,brute_force,</group>
+  </rule>
+
+  <!-- Rule 100110: Suspicious Remote Interactive Login (RDP, logonType 10) -->
+  <rule id="100110" level="7">
+    <if_group>authentication_success</if_group>
+    <field name="win.system.eventID">^4624$</field>
+    <field name="win.eventdata.logonType">^10$</field>
+    <description>Remote Interactive Login detected for investigation.</description>
+    <mitre>
+      <id>T1021.001</id>
+    </mitre>
+    <group>suspicious_login,</group>
+  </rule>
+
+  <!-- Rule 100120: Explicit Credentials Usage (Event 4648) -->
+  <rule id="100120" level="8">
+    <if_group>windows</if_group>
+    <field name="win.system.eventID">^4648$</field>
+    <description>Explicit credentials usage detected for investigation.</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>lateral_movement,</group>
+  </rule>
+
+
+
+  <!-- Rule 100203: Systemd Persistence -->
+  <rule id="100203" level="10">
+    <if_sid>5402,5403,550</if_sid>
+  <field name="command" type="pcre2">systemctl (enable|daemon-reload)|/etc/systemd/system</field>
+    <description>Persistence: Systemd service created or modified</description>
+    <mitre>
+      <id>T1543.002</id>
+    </mitre>
+  </rule>
+
+  <!-- Rule 100201: Cron Persistence -->
+  <rule id="100201" level="10">
+    <if_sid>5402,5403,550</if_sid>
+    <field name="command" type="pcre2">/etc/cron</field>
+    <description>Persistence: Scheduled cron job file created or modified</description>
+    <mitre>
+      <id>T1053.003</id>
+    </mitre>
+  </rule>
+
+  <!-- Rule 100202: SSH Key Persistence -->
+  <rule id="100202" level="10">
+    <if_sid>5402,5403,550</if_sid>
+    <field name="command" regex="authorized_keys"></field>
+    <description>Persistence: SSH authorized_keys modified</description>
+    <mitre>
+      <id>T1098.004</id>
+    </mitre>
+  </rule>
+
+  <!-- Rule 100204: Outbound File Transfer / Exfiltration -->
+  <rule id="100204" level="8">
+    <if_sid>5402,5403,550</if_sid>
+    <field name="command" regex="curl.*--upload-file|scp.*@"></field>
+    <description>Data Exfiltration: Outbound file transfer tool detected</description>
+    <mitre>
+      <id>T1048</id>
+    </mitre>
+  </rule>
