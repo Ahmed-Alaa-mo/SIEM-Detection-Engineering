@@ -85,5 +85,5 @@ presentation/   project slides
 | `Jana Tamer` | Person 1: architecture, inventory, retention, SOAR playbook |
 | `Ahmed Alaa` | Person 2: log onboarding, normalization, KPIs, Ollama workflow |
 | `Jana Ragahb` | Person 3: detection rules (part 1) and triage |
-| `Hazeem saied` | Person 4: detection rules (part 2) and triage |
+| `Hazeem said` | Person 4: detection rules (part 2) and triage |
 | `Jana Hady` | Person 5: MITRE ATT&CK and threat intelligence |
