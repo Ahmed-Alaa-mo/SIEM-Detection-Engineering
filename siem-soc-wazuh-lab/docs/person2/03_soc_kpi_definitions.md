@@ -13,10 +13,9 @@
 
 Wazuh does not compute MTTD, MTTR, or closure rate directly. They come from `SOC_Triage_Log.xlsx`, filled in by Persons 3 and 4 (and by Person 2 for lab tests).
 
-## Status
-
-**Formulas/definitions documented; values pending triage data.**
-
-The playbook says to record `event_time`, `detection_time`, `resolution_time`, and status for each test alert in `SOC_Triage_Log.xlsx`. No completed triage rows or KPI spreadsheet were supplied with the current evidence.
+ 
 
 ![SOC KPI sheet](../../screenshots/Investegation-sheet-01.png)
+![SOC KPI sheet](../../screenshots/Investegation-sheet-02.png)
+![SOC KPI sheet](../../screenshots/Investegation-sheet-03.png)
+
